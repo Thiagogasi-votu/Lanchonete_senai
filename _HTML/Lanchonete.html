@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        function mostra(frase) {
+            document.write(frase + "<br>");
+        }
+
+        function calculaSubtotal(preco, quantidade) {
+            return preco * quantidade;
+        }
+
+        function aplicaDesconto(valor, percentual) {
+            return valor - (valor * percentual / 100);
+        }
+
+        function calculaTroco(valorPago, valorTotal) {
+            return valorPago - valorTotal;
+        }
+
+        let precoCoxinha = 7;
+        let precoSuco = 6;
+        let precoPaoQueijo = 3.5;
+
+        let nomeCliente = prompt("qual é o seu nome?");
+        let qtdCoxinha = prompt("Olá " + nomeCliente + ", quantas coxinhas você deseja?")
+        let qtdSuco = prompt(nomeCliente + ", quantos sucos você deseja?")
+        let qtdPaoQueijo = prompt(nomeCliente + ", quantos pães de queijo você deseja?")
+
+        let subtotalCoxinha = calculaSubtotal(precoCoxinha, qtdCoxinha);
+        let subtotalSuco = calculaSubtotal(precoSuco, qtdSuco);
+        let subtotalPaoQueijo = calculaSubtotal(precoPaoQueijo, qtdPaoQueijo);
+
+        let total = subtotalCoxinha + subtotalSuco + subtotalPaoQueijo;
+        let totalComDescoto = aplicaDesconto(total, 20);
+        let valorPago = prompt("O total com desconto é R$ " + totalComDescoto + ". Quanto você vai pagar?");
+        let troco = calculaTroco(valorPago, totalComDescoto);
+
+        mostra("Cliente: " + nomeCliente);
+        mostra("Subtotal Coxinha: R$ " + subtotalCoxinha);
+        mostra("Subtotal Suco: R$ " + subtotalSuco);
+        mostra("Subtotal Pão de Queijo: R$ " + subtotalPaoQueijo);
+        mostra("Total: R$ " + total);
+        mostra("Total com Desconto: R$ " + totalComDescoto);
+        mostra("Troco: R$ " + troco);
+    </script>
+
+</body>
+
+</html>
